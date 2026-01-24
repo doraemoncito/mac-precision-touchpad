@@ -33,18 +33,28 @@ AmtPtpHidFilter.sys  = 1,,
 
 [Standard.NT$ARCH$.10.0]
 ; Driver migration: if this user installed the old Precision Touch Driver, install the generic HID USB driver for them
+; Magic Trackpad 2 USB
 %AmtPtpHidRootDevice.DeviceDesc%=StandardUsbHid_Device, USB\Vid_05ac&Pid_0265&MI_01
+; Magic Trackpad 3 USB (USB-C model)
+%AmtPtpHidRootDevice.DeviceDesc%=StandardUsbHid_Device, USB\Vid_05ac&Pid_0324&MI_01
 
 ; The fact is, you can't filter HIDUSB or friends directly, because they load the export driver called
-; HIDCLASS which overrides their IO Major Function pointers. Therefore we still implement our own HID miniport 
+; HIDCLASS which overrides their IO Major Function pointers. Therefore we still implement our own HID miniport
 ; transport, but in fact reusing the underlying HID transport (either Bluetooth or USB).
 ; Some high-level patches involved to modify the underlying driver IO handlers.
+; Magic Trackpad 2 (USB and Bluetooth)
 %AmtPtpHidFilter.DeviceDesc%=AmtPtpHidFilter_MiniPortDevice, HID\VID_05AC&PID_0265&REV_0855&MI_01&Col01
 %AmtPtpHidFilter.DeviceDesc%=AmtPtpHidFilter_MiniPortDevice, HID\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&0265&Col01
+; Magic Trackpad 3 (USB-C and Bluetooth) - uses same REV as Magic Trackpad 2
+%AmtPtpHidFilter.DeviceDesc%=AmtPtpHidFilter_MiniPortDevice, HID\VID_05AC&PID_0324&REV_0855&MI_01&Col01
+%AmtPtpHidFilter.DeviceDesc%=AmtPtpHidFilter_MiniPortDevice, HID\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&0324&Col01
 ; To avoid confusions to OS, disable any other collections.
 %AmtPtpHidFilter.NullDeviceDesc%=AmtPtpHidFilter_NullDevice, HID\VID_05AC&PID_0265&REV_0855&MI_01&Col02
 %AmtPtpHidFilter.NullDeviceDesc%=AmtPtpHidFilter_NullDevice, HID\VID_05AC&PID_0265&REV_0855&MI_01&Col03
 %AmtPtpHidFilter.NullDeviceDesc%=AmtPtpHidFilter_NullDevice, HID\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&0265&Col02
+%AmtPtpHidFilter.NullDeviceDesc%=AmtPtpHidFilter_NullDevice, HID\VID_05AC&PID_0324&REV_0855&MI_01&Col02
+%AmtPtpHidFilter.NullDeviceDesc%=AmtPtpHidFilter_NullDevice, HID\VID_05AC&PID_0324&REV_0855&MI_01&Col03
+%AmtPtpHidFilter.NullDeviceDesc%=AmtPtpHidFilter_NullDevice, HID\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&0324&Col02
 
 [FilterDriver_Payload]
 AmtPtpHidFilter.sys

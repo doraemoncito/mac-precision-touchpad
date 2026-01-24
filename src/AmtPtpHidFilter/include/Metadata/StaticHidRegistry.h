@@ -29,4 +29,22 @@ static HID_DESCRIPTOR PtpDefaultHidDescriptorMagicTrackpad2 = {
 	},
 };
 
+// Magic Trackpad 3 uses the same HID descriptor as Magic Trackpad 2
+static HID_REPORT_DESCRIPTOR PtpReportDescriptorMagicTrackpad3[] = {
+	AAPL_MAGIC_TRACKPAD2_PTP_TLC,
+	AAPL_PTP_WINDOWS_CONFIGURATION_TLC,
+};
+
+static HID_DESCRIPTOR PtpDefaultHidDescriptorMagicTrackpad3 = {
+	0x09,   // bLength
+	0x21,   // bDescriptorType
+	0x0100, // bcdHID
+	0x00,   // bCountryCode
+	0x01,   // bNumDescriptors
+	{
+		0x22,											// bDescriptorType
+		sizeof(PtpReportDescriptorMagicTrackpad3),		// bDescriptorLength
+	},
+};
+
 #endif

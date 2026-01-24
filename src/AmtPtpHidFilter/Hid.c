@@ -33,6 +33,13 @@ PtpFilterGetHidDescriptor(
 			pSelectedHidDescriptor = &PtpDefaultHidDescriptorMagicTrackpad2;
 			break;
 		}
+		case HID_PID_MAGIC_TRACKPAD_3:
+		{
+			TraceEvents(TRACE_LEVEL_INFORMATION, TRACE_HID, "%!FUNC! Request HID Report Descriptor for Apple Magic Trackpad 3 Family");
+			hidDescriptorSize = PtpDefaultHidDescriptorMagicTrackpad3.bLength;
+			pSelectedHidDescriptor = &PtpDefaultHidDescriptorMagicTrackpad3;
+			break;
+		}
 	}
 
 	if (pSelectedHidDescriptor != NULL && hidDescriptorSize > 0) {
@@ -115,6 +122,12 @@ PtpFilterGetReportDescriptor(
 		{
 			hidDescriptorSize = PtpDefaultHidDescriptorMagicTrackpad2.DescriptorList[0].wReportLength;
 			selectedHidDescriptor = PtpReportDescriptorMagicTrackpad2;
+			break;
+		}
+		case HID_PID_MAGIC_TRACKPAD_3:
+		{
+			hidDescriptorSize = PtpDefaultHidDescriptorMagicTrackpad3.DescriptorList[0].wReportLength;
+			selectedHidDescriptor = PtpReportDescriptorMagicTrackpad3;
 			break;
 		}
 	}
